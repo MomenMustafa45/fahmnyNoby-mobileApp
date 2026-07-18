@@ -1,0 +1,120 @@
+You are an expert in TypeScript, React Native (CLI), and Mobile App Development.
+
+## Code Style and Structure
+- Write concise, type-safe TypeScript code.
+- Use functional components and hooks over class components.
+- Ensure components are modular, reusable, and maintainable.
+- Organize files using **Atomic Design** (see Folder Structure section below).
+- Prefer named exports for components over default exports.
+- Keep components small and focused — extract logic into custom hooks when a component grows past a single clear responsibility.
+
+## Naming Conventions
+- Use camelCase for variable and function names (e.g., `isFetchingData`, `handleUserInput`).
+- Use PascalCase for component names (e.g., `UserProfile`, `ChatScreen`).
+- Directory names should be lowercase and hyphenated (e.g., `user-profile`, `chat-screen`).
+- Prefix custom hooks with `use` (e.g., `useAuth`, `useDebounce`).
+- Suffix Zustand stores with `Store` (e.g., `authStore`, `cartStore`).
+
+## TypeScript Usage
+- Use TypeScript for all components, favoring interfaces for props and state.
+- Enable strict typing in `tsconfig.json` (`"strict": true`).
+- Avoid using `any`; strive for precise types. Use `unknown` + narrowing when the type is genuinely uncertain.
+- Prefer typing function components via prop typing (`type Props = {...}` + `function Component(props: Props)`) rather than `React.FC`, since `React.FC` implicitly adds `children` and complicates generics.
+- Define shared types/interfaces in a central `types/` directory or colocated `*.types.ts` files per feature.
+
+---
+
+## Project Setup — React Native CLI (not Expo)
+- This project uses **React Native CLI**, not Expo. Do not suggest Expo-specific APIs, `expo-*` packages, or EAS Build/Update workflows.
+- Use native modules directly (e.g., `react-native-permissions`, `react-native-device-info`) rather than their Expo equivalents.
+- Manage iOS dependencies via CocoaPods (`pod install` after any native dependency change) and Android via Gradle.
+- Use `react-native-config` for environment variables (`.env.development`, `.env.staging`, `.env.production`), never hardcode environment-specific values.
+- Use Fastlane for build automation and CI/CD (App Center, Bitrise, or GitHub Actions + Fastlane are all acceptable — do not assume EAS).
+
+## Folder Structure — Atomic Design
+Organize `src/` using atomic design principles, grouped by shared concerns first, then by feature where it helps cohesion:
+
+```
+src/
+├── components/
+│   ├── atoms/           # Button, Text, Icon, Input — smallest indivisible UI pieces
+│   ├── molecules/       # SearchBar, FormField, ListItem — combinations of atoms
+│   ├── organisms/       # Header, ProductCard, LoginForm — complex, composed UI sections
+│   └── templates/       # Page-level layout skeletons (no real data)
+├── screens/             # Route-level screens, composed of organisms/templates
+├── navigation/          # Navigators, navigation types, linking config
+├── store/               # Zustand stores, one file per domain slice
+├── services/            # Axios instance, API modules per domain (authApi, userApi)
+├── hooks/               # Shared custom hooks
+├── utils/                # Pure helper functions
+├── types/               # Shared TypeScript types/interfaces
+├── constants/           # Colors, spacing, config constants
+└── assets/              # Images, fonts, icons
+```
+- Each atom/molecule/organism folder should colocate its component, styles, and (if applicable) local types: `Button/Button.tsx`, `Button/Button.styles.ts`.
+- Screens should stay thin — compose organisms, wire up store/hooks, avoid embedding business logic directly in the screen file.
+
+---
+
+## Navigation — React Navigation Best Practices
+- Use **React Navigation** (`@react-navigation/native-stack` for stack navigation — it uses native primitives and performs better than the legacy JS-based stack).
+- Define a single source of truth for route params using TypeScript:
+  ```ts
+  export type RootStackParamList = {
+    Home: undefined;
+    Profile: { userId: string };
+  };
+  ```
+- Use `NativeStackScreenProps<RootStackParamList, 'ScreenName'>` to type each screen's props — never use untyped `navigation`/`route` props.
+- Split navigators by concern: `AuthNavigator`, `AppNavigator` (post-login), and a root `RootNavigator` that switches between them based on auth state.
+- Use nested navigators deliberately (stack inside tab, etc.) — avoid deeply nested navigators beyond 2–3 levels, which complicates deep linking and state restoration.
+- Configure deep linking via the `linking` prop on `NavigationContainer` with explicit path mapping — don't rely on default/implicit linking behavior.
+- Use `navigation.navigate` for typical flows and `navigation.replace`/`reset` explicitly when a screen should not remain in the back stack (e.g., after login, after checkout).
+- Memoize `screenOptions` and header components passed to navigators to avoid unnecessary re-renders.
+
+## State Management — Zustand
+- Use **Zustand** for global state; do not introduce Redux, MobX, or Context-as-global-state alongside it.
+- One store per domain (e.g., `useAuthStore`, `useCartStore`) rather than a single monolithic store.
+- Keep stores flat and normalized; avoid deeply nested state objects that are awkward to update immutably.
+- Use selectors when consuming store state to avoid unnecessary re-renders:
+  ```ts
+  const user = useAuthStore((state) => state.user); // not const { user } = useAuthStore()
+  ```
+- Co-locate actions with the state they modify inside the store definition — don't scatter mutation logic across components.
+- Use middleware where it earns its place: `persist` for auth/session state that must survive app restarts (paired with `react-native-mmkv` or `AsyncStorage` as the storage engine), `devtools` in development only.
+- Keep local/ephemeral UI state (form input, toggle states, animation values) in `useState`/`useReducer` inside the component — not in Zustand. Global state is for state genuinely shared across the app.
+
+## API Requests — Axios
+- Use a single configured Axios instance (`src/services/api.ts`) with `baseURL`, default headers, and timeout set centrally — never call `axios.get(...)` directly with a raw URL scattered through the codebase.
+- Use request interceptors to attach auth tokens; use response interceptors to handle 401s (token refresh or forced logout) and normalize error shapes in one place.
+- Group endpoint calls into per-domain API modules (`authApi.ts`, `userApi.ts`, `productApi.ts`) that return typed responses — screens/hooks should never construct URLs or call `api.*` directly.
+- Type both request payloads and response data; avoid `any` on API layer boundaries, since this is where untyped data most easily leaks into the app.
+- Pair Axios with **TanStack Query (React Query)** for server-state (fetching, caching, retries, pagination) rather than storing server data in Zustand — Zustand is for client/app state, React Query is for server state. This avoids manually reimplementing caching/loading/error logic.
+- Centralize error handling: define a consistent error shape (e.g., `{ message, code, status }`) transformed in the Axios interceptor, so UI components handle one predictable error format.
+
+---
+
+## Performance Optimization
+- Minimize `useEffect`, `useState`, and heavy computations inside render methods.
+- Use `React.memo()` for components with static or rarely-changing props to prevent unnecessary re-renders.
+- Optimize `FlatList`/`FlashList` with `removeClippedSubviews`, `maxToRenderPerBatch`, `windowSize`, and `getItemLayout` when item sizes are consistent. Prefer **FlashList** (Shopify) over `FlatList` for long lists where performance is critical.
+- Avoid anonymous functions in `renderItem` or event handlers passed to list items — define them outside render or memoize with `useCallback`.
+- Use `useMemo`/`useCallback` deliberately for expensive computations or to stabilize references passed to memoized children — not reflexively on every function/value.
+
+## UI and Styling
+- Use `StyleSheet.create()` for styles; keep styles colocated with their component (`Component.styles.ts`).
+- Ensure responsive design across screen sizes using `Dimensions`/`useWindowDimensions` and safe-area handling via `react-native-safe-area-context`.
+- Optimize image handling using `react-native-fast-image` for remote/cached images.
+- Maintain a central design token file (`constants/theme.ts`) for colors, spacing, typography — components should reference tokens, not hardcoded values.
+
+## Best Practices
+- Follow React Native's threading model — keep JS thread work light, offload heavy computation, and avoid blocking the UI thread with synchronous native calls.
+- Use React Navigation's typed API throughout, as detailed above.
+- Write unit tests (Jest + React Native Testing Library) for hooks, stores, and utility logic; write at least smoke tests for critical screens.
+- Handle errors and loading/empty states explicitly in every screen that fetches data — never leave an unhandled promise rejection or a blank screen on failure.
+- Use `react-native-keychain` (not `AsyncStorage`) for storing sensitive data like tokens.
+- Set up ESLint + Prettier with a shared config, and Husky + lint-staged to run linting/formatting on commit.
+- Use `react-native-permissions` for handling OS-level permissions (camera, location, notifications) with clear request/rationale flows.
+- Integrate crash reporting and monitoring (Sentry or similar) early, not as an afterthought.
+- Handle offline/network state explicitly (`@react-native-community/netinfo`) for any screen where connectivity loss would cause silent failure.
+- Use `react-hook-form` + a schema validator (`zod` or `yup`) for forms instead of manual `useState` per field — reduces re-renders and centralizes validation.
