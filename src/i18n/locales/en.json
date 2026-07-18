@@ -1,0 +1,140 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "back": "Back",
+    "seeAll": "See all",
+    "noResults": "No results",
+    "guest": "Guest"
+  },
+  "tabs": {
+    "home": "Home",
+    "search": "Search",
+    "singers": "Singers",
+    "library": "Library",
+    "profile": "Profile"
+  },
+  "auth": {
+    "login": "Log in",
+    "register": "Create account",
+    "logout": "Log out",
+    "forgotPassword": "Forgot password?",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "continueAsGuest": "Continue as guest",
+    "loginRequired": "Sign in to use this feature",
+    "loginSubtitle": "Welcome back — pick up where you left off.",
+    "registerSubtitle": "Create an account to save favorites and submit songs.",
+    "orContinueWith": "or continue with",
+    "google": "Continue with Google",
+    "facebook": "Continue with Facebook",
+    "forgotSent": "If that email exists, we sent reset instructions.",
+    "forgotHint": "Enter your email and we'll send reset instructions if an account exists.",
+    "banned": "Your account has been suspended.",
+    "currentPassword": "Current password",
+    "newPassword": "New password"
+  },
+  "home": {
+    "title": "Browse songs",
+    "subtitle": "Understand Nubian songs line by line",
+    "trending": "Trending now",
+    "recentlyAdded": "Recently added",
+    "popularSingers": "Popular singers",
+    "recommended": "From your favorites",
+    "mostPlayed": "Most played",
+    "continueListening": "Continue listening",
+    "emptyMessage": "Check back soon — new songs are added regularly."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search songs…",
+    "filterBySinger": "Filter by singer",
+    "emptyHint": "Try another keyword or clear the singer filter."
+  },
+  "singers": {
+    "title": "Singers",
+    "songs": "{{count}} songs",
+    "totalPlays": "{{count}} total plays"
+  },
+  "player": {
+    "translation": "Translation",
+    "pronunciation": "Pronunciation",
+    "nowPlaying": "Now playing",
+    "backToLine": "Back to current line",
+    "reconnecting": "Reconnecting…",
+    "favorite": "Favorite",
+    "like": "Like",
+    "dislike": "Dislike"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "emptyTitle": "No favorites yet",
+    "emptyMessage": "Tap the heart on a song you love — it will show up here.",
+    "explore": "Explore songs"
+  },
+  "submissions": {
+    "title": "My submissions",
+    "addSong": "Add song",
+    "statusPending": "Pending",
+    "statusApproved": "Approved",
+    "statusRejected": "Rejected",
+    "rejectionReason": "Rejection reason",
+    "restricted": "You cannot submit songs right now. Contact support if you think this is a mistake.",
+    "titleField": "Song title",
+    "singer": "Singer",
+    "audio": "Audio file",
+    "cover": "Cover image (optional)",
+    "lines": "Lines",
+    "addLine": "Add line",
+    "translation": "Arabic translation",
+    "pronunciation": "Arabic pronunciation",
+    "submit": "Submit for review",
+    "selectSinger": "Select a singer",
+    "searchSingers": "Search singers…",
+    "pickAudio": "Tap to choose an audio file",
+    "pickCover": "Tap to add cover art (optional)",
+    "audioRequired": "Audio file is required",
+    "existingAudio": "Current audio (tap above to replace)",
+    "sectionInfo": "Song info",
+    "sectionSinger": "Choose singer",
+    "sectionLines": "Lyrics lines",
+    "sectionMedia": "Audio & cover",
+    "uploadingAudio": "Uploading audio…",
+    "uploadingCover": "Uploading cover…",
+    "submitting": "Submitting…"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "empty": "No notifications yet"
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "App language",
+    "english": "English",
+    "arabic": "Arabic",
+    "rtlRestart": "Restart the app to apply layout direction.",
+    "changePassword": "Change password",
+    "deleteAccount": "Delete account",
+    "deleteConfirm": "This permanently deletes your account. This cannot be undone.",
+    "localOnlyPassword": "Password change is only available for email accounts.",
+    "sectionAccount": "Account",
+    "sectionPreferences": "Preferences",
+    "sectionDanger": "Danger zone",
+    "appearance": "Appearance",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System"
+  },
+  "validation": {
+    "required": "Required",
+    "email": "Enter a valid email",
+    "minPassword": "Password must be at least 8 characters"
+  }
+}

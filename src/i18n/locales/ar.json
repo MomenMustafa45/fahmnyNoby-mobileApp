@@ -1,0 +1,126 @@
+{
+  "common": {
+    "loading": "جاري التحميل…",
+    "error": "حدث خطأ",
+    "retry": "إعادة المحاولة",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "confirm": "تأكيد",
+    "back": "رجوع",
+    "seeAll": "عرض الكل",
+    "noResults": "لا توجد نتائج",
+    "guest": "زائر"
+  },
+  "tabs": {
+    "home": "الرئيسية",
+    "search": "بحث",
+    "singers": "المغنون",
+    "library": "مكتبتي",
+    "profile": "الحساب"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "name": "الاسم",
+    "continueAsGuest": "المتابعة كزائر",
+    "loginRequired": "سجّل الدخول لاستخدام هذه الميزة",
+    "google": "المتابعة مع Google",
+    "facebook": "المتابعة مع Facebook",
+    "forgotSent": "إذا كان البريد مسجّلاً، أرسلنا تعليمات إعادة التعيين.",
+    "banned": "تم تعليق حسابك.",
+    "currentPassword": "كلمة المرور الحالية",
+    "newPassword": "كلمة المرور الجديدة"
+  },
+  "home": {
+    "title": "تصفّح الأغاني",
+    "subtitle": "افهم الأغاني النوبية سطراً بسطر",
+    "trending": "الأكثر رواجاً",
+    "recentlyAdded": "أضيفت حديثاً",
+    "popularSingers": "مغنون مشهورون",
+    "recommended": "من مفضلتك",
+    "mostPlayed": "الأكثر استماعاً",
+    "continueListening": "تابع الاستماع",
+    "emptyMessage": "عد لاحقاً — تُضاف أغاني جديدة باستمرار."
+  },
+  "search": {
+    "title": "بحث",
+    "placeholder": "ابحث عن أغنية…",
+    "filterBySinger": "تصفية حسب المغني",
+    "emptyHint": "جرّب كلمة أخرى أو أزل تصفية المغني."
+  },
+  "singers": {
+    "title": "المغنون",
+    "songs": "{{count}} أغنية",
+    "totalPlays": "{{count}} استماع"
+  },
+  "player": {
+    "translation": "الترجمة",
+    "pronunciation": "النطق",
+    "nowPlaying": "قيد التشغيل",
+    "backToLine": "العودة للسطر الحالي",
+    "reconnecting": "إعادة الاتصال…",
+    "favorite": "مفضلة",
+    "like": "إعجاب",
+    "dislike": "عدم إعجاب"
+  },
+  "favorites": {
+    "title": "المفضلة"
+  },
+  "submissions": {
+    "title": "طلباتي",
+    "addSong": "إضافة أغنية",
+    "statusPending": "قيد المراجعة",
+    "statusApproved": "مقبولة",
+    "statusRejected": "مرفوضة",
+    "rejectionReason": "سبب الرفض",
+    "restricted": "لا يمكنك إرسال أغاني حالياً. تواصل مع الدعم إذا كان ذلك خطأ.",
+    "titleField": "عنوان الأغنية",
+    "singer": "المغني",
+    "audio": "ملف الصوت",
+    "cover": "صورة الغلاف (اختياري)",
+    "lines": "الأسطر",
+    "addLine": "إضافة سطر",
+    "translation": "الترجمة بالعربية",
+    "pronunciation": "النطق بالعربية",
+    "submit": "إرسال للمراجعة",
+    "selectSinger": "اختر مغنياً",
+    "searchSingers": "ابحث عن مغني…",
+    "pickAudio": "اضغط لاختيار ملف صوت",
+    "pickCover": "اضغط لإضافة غلاف (اختياري)",
+    "audioRequired": "ملف الصوت مطلوب",
+    "existingAudio": "الصوت الحالي (اضغط أعلاه للاستبدال)",
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "markAllRead": "تعليم الكل كمقروء",
+    "empty": "لا توجد إشعارات"
+  },
+  "profile": {
+    "title": "الحساب",
+    "language": "لغة التطبيق",
+    "english": "English",
+    "arabic": "العربية",
+    "rtlRestart": "أعد تشغيل التطبيق لتطبيق اتجاه الواجهة.",
+    "changePassword": "تغيير كلمة المرور",
+    "deleteAccount": "حذف الحساب",
+    "deleteConfirm": "سيُحذف حسابك نهائياً ولا يمكن التراجع.",
+    "localOnlyPassword": "تغيير كلمة المرور متاح لحسابات البريد فقط.",
+    "sectionAccount": "الحساب",
+    "sectionPreferences": "التفضيلات",
+    "sectionDanger": "منطقة الخطر",
+    "appearance": "المظهر",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeSystem": "النظام"
+  },
+  "validation": {
+    "required": "مطلوب",
+    "email": "أدخل بريداً صالحاً",
+    "minPassword": "كلمة المرور 8 أحرف على الأقل"
+  }
+}
