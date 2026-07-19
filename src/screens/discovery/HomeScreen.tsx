@@ -9,15 +9,15 @@ import {Music2} from 'lucide-react-native';
 import type {SongSummaryDto} from '../../api/types';
 import {DEFAULT_PAGE_SIZE} from '../../constants/config';
 import {queryKeys} from '../../constants/queryKeys';
-import {HomeHeroCarousel} from '../../components/organisms/HomeHeroCarousel/HomeHeroCarousel';
 import {HorizontalSongRow} from '../../components/organisms/HorizontalSongRow/HorizontalSongRow';
+import {HomeScreenHeader} from '../../components/organisms/HomeScreenHeader/HomeScreenHeader';
 import {SingerCircle} from '../../components/molecules/SingerCircle/SingerCircle';
+import {ContinueListeningCard} from '../../components/molecules/ContinueListeningCard/ContinueListeningCard';
 import {EmptyState} from '../../components/molecules/EmptyState/EmptyState';
 import {ScreenErrorBanner} from '../../components/molecules/ScreenErrorBanner/ScreenErrorBanner';
 import {HomeScreenSkeleton} from '../../components/molecules/HomeScreenSkeleton/HomeScreenSkeleton';
 import {SectionHeader} from '../../components/molecules/SectionHeader/SectionHeader';
-import {ScreenContainer} from '../../components/templates/ScreenContainer/ScreenContainer';
-import {Text} from '../../components/atoms/Text/Text';
+import {GradientBackground} from '../../components/atoms/GradientBackground/GradientBackground';
 import {useAppTheme} from '../../hooks/useAppTheme';
 import {useResponsiveLayout} from '../../hooks/useResponsiveLayout';
 import {songsApi} from '../../services/songsApi';
@@ -41,8 +41,8 @@ function recentSlice(items: SongSummaryDto[], limit: number): SongSummaryDto[] {
 
 export function HomeScreen({navigation}: Props) {
   const {t} = useTranslation();
-  const {colors, spacing} = useAppTheme();
-  const {singerAvatarSize, isCompact} = useResponsiveLayout();
+  const {colors, spacing, isDark} = useAppTheme();
+  const {singerAvatarSize, horizontalPadding, contentMaxWidth} = useResponsiveLayout();
   const isAuthenticated = useAuthStore(s => s.isAuthenticated);
   const continueSong = usePlayerStore(s => s.currentSong);
 
@@ -65,10 +65,19 @@ export function HomeScreen({navigation}: Props) {
 
   const items = data?.items ?? [];
 
-  const featured = useMemo(() => topByPlays(items, 5), [items]);
   const trending = useMemo(() => topByPlays(items, 12), [items]);
   const recentlyAdded = useMemo(() => recentSlice(items, 12), [items]);
   const mostPlayed = useMemo(() => topByPlays(items, 12), [items]);
+  const continueItems = useMemo(() => {
+    if (continueSong) {
+      return [continueSong, ...trending.filter(s => s.id !== continueSong.id)].slice(0, 6);
+    }
+    return trending.slice(0, 6);
+  }, [continueSong, trending]);
+
+  const favoriteSongs = favoritesQuery.data?.items ?? [];
+  const favoritesRow =
+    isAuthenticated && favoriteSongs.length > 0 ? favoriteSongs : mostPlayed;
 
   const openSong = (song: SongSummaryDto) => {
     navigation.navigate('SongPlayer', {songId: song.id});
@@ -83,95 +92,106 @@ export function HomeScreen({navigation}: Props) {
   }
 
   return (
-    <ScreenContainer
-      scroll
-      refreshControl={
-        <RefreshControl
-          refreshing={isRefetching}
-          onRefresh={() => void refetch()}
-          tintColor={colors.primary}
-        />
-      }>
-      <View style={{paddingTop: spacing.sm}}>
-        <Text variant={isCompact ? 'heading' : 'display'}>{t('home.title')}</Text>
-        <Text muted style={{marginTop: spacing.xs, marginBottom: spacing.md}}>
-          {t('home.subtitle')}
-        </Text>
-      </View>
+    <View style={[styles.flex, {backgroundColor: colors.background}]}>
+      {isDark ? <GradientBackground variant="home" /> : null}
+      <HomeScreenHeader navigation={navigation} />
+      <ScrollView
+        style={styles.flex}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefetching}
+            onRefresh={() => void refetch()}
+            tintColor={colors.primary}
+          />
+        }
+        contentContainerStyle={{
+          paddingBottom: spacing.xxxl,
+          alignItems: 'center',
+        }}>
+        <View
+          style={{
+            width: '100%',
+            maxWidth: contentMaxWidth,
+            paddingHorizontal: horizontalPadding,
+          }}>
+          {isError ? <ScreenErrorBanner onRetry={() => void refetch()} /> : null}
 
-      {isError ? <ScreenErrorBanner onRetry={() => void refetch()} /> : null}
-
-      {!isError && items.length === 0 ? (
-        <EmptyState
-          icon={Music2}
-          title={t('common.noResults')}
-          message={t('home.emptyMessage')}
-        />
-      ) : null}
-
-      {!isError && items.length > 0 ? (
-        <>
-          <HomeHeroCarousel songs={featured} onPlay={openSong} />
-
-          {continueSong ? (
-            <HorizontalSongRow
-              title={t('home.continueListening')}
-              songs={[continueSong]}
-              onSongPress={openSong}
+          {!isError && items.length === 0 ? (
+            <EmptyState
+              icon={Music2}
+              title={t('common.noResults')}
+              message={t('home.emptyMessage')}
             />
           ) : null}
 
-          <HorizontalSongRow
-            title={t('home.trending')}
-            songs={trending}
-            onSongPress={openSong}
-            onSeeAll={goSearch}
-            seeAllLabel={t('common.seeAll')}
-          />
+          {!isError && items.length > 0 ? (
+            <>
+              {continueItems.length > 0 ? (
+                <View>
+                  <SectionHeader title={t('home.continueListening')} />
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={{paddingBottom: spacing.sm}}>
+                    {continueItems.map((song, index) => (
+                      <ContinueListeningCard
+                        key={song.id}
+                        song={song}
+                        accentIndex={index}
+                        onPress={() => openSong(song)}
+                      />
+                    ))}
+                  </ScrollView>
+                </View>
+              ) : null}
 
-          <HorizontalSongRow
-            title={t('home.recentlyAdded')}
-            songs={recentlyAdded}
-            onSongPress={openSong}
-            onSeeAll={goSearch}
-            seeAllLabel={t('common.seeAll')}
-          />
+              {(singersQuery.data?.items.length ?? 0) > 0 ? (
+                <SingersRow
+                  title={t('home.popularSingers')}
+                  seeAllLabel={t('common.seeAll')}
+                  onSeeAll={() => navigation.navigate('Singers')}
+                  singers={singersQuery.data!.items}
+                  avatarSize={singerAvatarSize}
+                  onSingerPress={id =>
+                    navigation.navigate('SingerProfile', {singerId: id})
+                  }
+                />
+              ) : null}
 
-          {isAuthenticated && (favoritesQuery.data?.items.length ?? 0) > 0 ? (
-            <HorizontalSongRow
-              title={t('home.recommended')}
-              songs={favoritesQuery.data?.items ?? []}
-              onSongPress={openSong}
-              onSeeAll={() =>
-                navigation.navigate('Library', {screen: 'Favorites'})
-              }
-              seeAllLabel={t('common.seeAll')}
-            />
-          ) : (
-            <HorizontalSongRow
-              title={t('home.mostPlayed')}
-              songs={mostPlayed}
-              onSongPress={openSong}
-              onSeeAll={goSearch}
-              seeAllLabel={t('common.seeAll')}
-            />
-          )}
+              <HorizontalSongRow
+                title={t('favorites.title')}
+                songs={favoritesRow}
+                songVariant="favorite"
+                onSongPress={openSong}
+                onSeeAll={() =>
+                  isAuthenticated && favoriteSongs.length > 0
+                    ? navigation.navigate('Library', {screen: 'Favorites'})
+                    : goSearch()
+                }
+                seeAllLabel={t('common.seeAll')}
+              />
 
-          {(singersQuery.data?.items.length ?? 0) > 0 ? (
-            <SingersRow
-              title={t('home.popularSingers')}
-              seeAllLabel={t('common.seeAll')}
-              onSeeAll={() => navigation.navigate('Singers')}
-              singers={singersQuery.data!.items}
-              avatarSize={singerAvatarSize}
-              onSingerPress={id =>
-                navigation.navigate('SingerProfile', {singerId: id})
-              }
-            />
+              <HorizontalSongRow
+                title={t('home.trending')}
+                songs={trending}
+                onSongPress={openSong}
+                onSeeAll={goSearch}
+                seeAllLabel={t('common.seeAll')}
+              />
+
+              <HorizontalSongRow
+                title={t('home.recentlyAdded')}
+                songs={recentlyAdded}
+                onSongPress={openSong}
+                onSeeAll={goSearch}
+                seeAllLabel={t('common.seeAll')}
+              />
+            </>
           ) : null}
-        </>
-      ) : null}
-    </ScreenContainer>
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -213,4 +233,8 @@ function SingersRow({
   );
 }
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+  },
+});

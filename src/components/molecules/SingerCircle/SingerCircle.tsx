@@ -11,7 +11,7 @@ type Props = {
 };
 
 export function SingerCircle({name, photoUrl, onPress, size = 88}: Props) {
-  const {spacing} = useAppTheme();
+  const {spacing, colors, radii, shadows} = useAppTheme();
 
   return (
     <Pressable
@@ -19,9 +19,24 @@ export function SingerCircle({name, photoUrl, onPress, size = 88}: Props) {
       onPress={onPress}
       style={({pressed}) => [
         styles.wrap,
-        {width: size + 12, maxWidth: size + 24, opacity: pressed ? 0.85 : 1},
+        {
+          width: size + 20,
+          opacity: pressed ? 0.85 : 1,
+        },
       ]}>
-      <Avatar uri={photoUrl} size={size} borderWidth={2} />
+      <View
+        style={[
+          styles.card,
+          shadows.sm,
+          {
+            backgroundColor: colors.surface,
+            borderRadius: radii.lg,
+            paddingVertical: spacing.sm,
+            paddingHorizontal: spacing.sm,
+          },
+        ]}>
+        <Avatar uri={photoUrl} size={size} borderWidth={0} />
+      </View>
       <Text
         variant="caption"
         numberOfLines={2}
@@ -35,7 +50,11 @@ export function SingerCircle({name, photoUrl, onPress, size = 88}: Props) {
 const styles = StyleSheet.create({
   wrap: {
     alignItems: 'center',
-    marginRight: 16,
+    marginRight: 12,
+  },
+  card: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   name: {
     textAlign: 'center',

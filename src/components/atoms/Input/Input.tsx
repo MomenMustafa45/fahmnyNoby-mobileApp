@@ -28,7 +28,7 @@ export function Input({label, error, style, ...rest}: Props) {
             paddingVertical: spacing.sm,
             fontSize: typography.fontSizeMd,
             color: colors.text,
-            backgroundColor: colors.surface,
+            backgroundColor: colors.inputFill,
             marginBottom: spacing.sm,
           },
           style,

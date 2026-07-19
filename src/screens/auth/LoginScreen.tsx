@@ -86,19 +86,18 @@ export function LoginScreen({navigation}: Props) {
           />
         )}
       />
+      <View style={[styles.links, {marginVertical: spacing.sm}]}>
+        <Text
+          onPress={() => navigation.navigate('ForgotPassword')}
+          style={{color: colors.text, textAlign: 'right'}}>
+          {t('auth.forgotPassword')}
+        </Text>
+      </View>
       <Button
         title={t('auth.login')}
         loading={loginMutation.isPending}
         onPress={handleSubmit(v => loginMutation.mutate(v))}
       />
-      <View style={[styles.links, {marginVertical: spacing.md}]}>
-        <Text onPress={() => navigation.navigate('ForgotPassword')} style={{color: colors.primary}}>
-          {t('auth.forgotPassword')}
-        </Text>
-        <Text onPress={() => navigation.navigate('Register')} style={{color: colors.primary}}>
-          {t('auth.register')}
-        </Text>
-      </View>
       <View style={styles.dividerRow}>
         <View style={[styles.divider, {backgroundColor: colors.border}]} />
         <Text variant="caption" muted>
@@ -121,6 +120,13 @@ export function LoginScreen({navigation}: Props) {
         variant="ghost"
         onPress={() => navigation.goBack()}
       />
+      <Text
+        style={{textAlign: 'center', marginTop: spacing.md, color: colors.textSecondary}}>
+        {t('auth.noAccount')}{' '}
+        <Text onPress={() => navigation.navigate('Register')} style={{color: colors.link}}>
+          {t('auth.register')}
+        </Text>
+      </Text>
     </AuthScreenLayout>
   );
 }

@@ -1,20 +1,25 @@
 import {Platform, type TextStyle, type ViewStyle} from 'react-native';
 
 export const palette = {
-  primary: '#1B6B5A',
-  primaryDark: '#0F4A3D',
-  primaryLight: '#2D8F7A',
-  accent: '#E8A838',
-  accentMuted: '#F5D08A',
+  primary: '#5055E5',
+  primaryDark: '#3D42B8',
+  primaryLight: '#6B70F0',
+  accent: '#5055E5',
+  accentMuted: '#A5A9F5',
   white: '#FFFFFF',
   black: '#0D0D0D',
-  error: '#C0392B',
+  error: '#E53935',
   success: '#27AE60',
   warning: '#F39C12',
-  lineActive: '#D4EDE6',
-  lineActiveBorder: '#1B6B5A',
+  link: '#2563EB',
+  lineActive: '#E8E9FC',
+  lineActiveBorder: '#5055E5',
   overlay: 'rgba(0,0,0,0.45)',
   overlayLight: 'rgba(0,0,0,0.25)',
+  authGradientTop: '#2D1B69',
+  authGradientBottom: '#0A0618',
+  authCard: '#12101F',
+  authCardBorder: '#4F46E5',
 } as const;
 
 export type ThemeMode = 'light' | 'dark';
@@ -41,21 +46,31 @@ export type AppThemeColors = {
   tabBar: string;
   skeleton: string;
   skeletonHighlight: string;
+  link: string;
+  header: string;
+  tabBarActivePill: string;
+  authCard: string;
+  authCardBorder: string;
+  inputFill: string;
+  lyricTranslationBg: string;
+  lyricTranslationText: string;
+  lyricPronunciationBg: string;
+  lyricPronunciationText: string;
 };
 
 export const lightColors: AppThemeColors = {
   primary: palette.primary,
   primaryDark: palette.primaryDark,
   accent: palette.accent,
-  background: '#F7F5F2',
-  backgroundElevated: '#EFEBE6',
+  background: '#F4F4F8',
+  backgroundElevated: '#EBEBF2',
   surface: palette.white,
-  surfaceMuted: '#FAFAF8',
+  surfaceMuted: '#FAFAFC',
   text: '#1A1A1A',
-  textSecondary: '#5C5C5C',
+  textSecondary: '#6B7280',
   textInverse: palette.white,
-  border: '#E0DDD8',
-  borderStrong: '#C8C4BD',
+  border: '#E5E7EB',
+  borderStrong: '#D1D5DB',
   error: palette.error,
   success: palette.success,
   warning: palette.warning,
@@ -63,32 +78,52 @@ export const lightColors: AppThemeColors = {
   lineActiveBorder: palette.lineActiveBorder,
   overlay: palette.overlay,
   tabBar: palette.white,
-  skeleton: '#E8E5E0',
-  skeletonHighlight: '#F2F0EC',
+  skeleton: '#E5E7EB',
+  skeletonHighlight: '#F3F4F6',
+  link: palette.link,
+  header: palette.primary,
+  tabBarActivePill: palette.primary,
+  authCard: palette.authCard,
+  authCardBorder: palette.authCardBorder,
+  inputFill: '#F9FAFB',
+  lyricTranslationBg: '#5055E5',
+  lyricTranslationText: '#FFFFFF',
+  lyricPronunciationBg: '#F5D547',
+  lyricPronunciationText: '#1A1A2E',
 };
 
 export const darkColors: AppThemeColors = {
-  primary: '#3DB896',
-  primaryDark: '#1B6B5A',
-  accent: palette.accent,
-  background: '#0F1210',
-  backgroundElevated: '#171B18',
-  surface: '#1C211E',
-  surfaceMuted: '#242A26',
+  primary: palette.primaryLight,
+  primaryDark: palette.primary,
+  accent: palette.accentMuted,
+  background: '#0C0A14',
+  backgroundElevated: '#14121F',
+  surface: '#1A1729',
+  surfaceMuted: '#221F33',
   text: '#F4F2EF',
-  textSecondary: '#A8A29E',
-  textInverse: palette.black,
-  border: '#2E3531',
-  borderStrong: '#3D4540',
-  error: '#E74C3C',
+  textSecondary: '#9CA3AF',
+  textInverse: palette.white,
+  border: '#2E2A40',
+  borderStrong: '#3F3A55',
+  error: '#EF5350',
   success: '#2ECC71',
   warning: '#F1C40F',
-  lineActive: '#1A3D34',
-  lineActiveBorder: '#3DB896',
+  lineActive: '#2A2850',
+  lineActiveBorder: palette.primaryLight,
   overlay: 'rgba(0,0,0,0.65)',
-  tabBar: '#141816',
-  skeleton: '#2A302C',
-  skeletonHighlight: '#353C38',
+  tabBar: '#14121F',
+  skeleton: '#2A2740',
+  skeletonHighlight: '#353250',
+  link: '#60A5FA',
+  header: palette.primary,
+  tabBarActivePill: palette.primary,
+  authCard: palette.authCard,
+  authCardBorder: palette.authCardBorder,
+  inputFill: '#1E1B2E',
+  lyricTranslationBg: '#5055E5',
+  lyricTranslationText: '#FFFFFF',
+  lyricPronunciationBg: '#EAB308',
+  lyricPronunciationText: '#14121F',
 };
 
 /** @deprecated Prefer useAppTheme().colors */

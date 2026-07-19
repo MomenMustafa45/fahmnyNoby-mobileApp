@@ -24,10 +24,10 @@ export function SectionHeader({title, onSeeAll, seeAllLabel}: Props) {
           onPress={onSeeAll}
           hitSlop={8}
           style={({pressed}) => [styles.seeAll, pressed && {opacity: 0.7}]}>
-          <Text variant="label" style={{color: colors.primary}}>
+          <Text variant="label" style={{color: colors.link}}>
             {seeAllLabel}
           </Text>
-          <Icon icon={ChevronRight} size={18} color={colors.primary} />
+          <Icon icon={ChevronRight} size={18} color={colors.link} />
         </Pressable>
       ) : null}
     </View>

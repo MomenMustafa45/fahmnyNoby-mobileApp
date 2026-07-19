@@ -5,7 +5,7 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-import {Play} from 'lucide-react-native';
+import {Heart, Play} from 'lucide-react-native';
 import type {SongSummaryDto} from '../../../api/types';
 import {useAppTheme} from '../../../hooks/useAppTheme';
 import {useResponsiveLayout} from '../../../hooks/useResponsiveLayout';
@@ -18,7 +18,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 type Props = {
   song: SongSummaryDto;
   onPress: () => void;
-  variant?: 'tile' | 'row';
+  variant?: 'tile' | 'row' | 'favorite';
   showPlayCount?: boolean;
 };
 
@@ -39,6 +39,37 @@ export function SongTile({
     () => clampSize(listCoverSize, 56, 88),
     [listCoverSize],
   );
+
+  if (variant === 'favorite') {
+    const cardWidth = 148;
+    const coverH = 100;
+    return (
+      <AnimatedPressable
+        onPress={onPress}
+        style={[
+          styles.favoriteWrap,
+          {width: cardWidth},
+          shadows.sm,
+          animatedStyle,
+          {backgroundColor: colors.surface, borderRadius: radii.lg},
+        ]}>
+        <View style={{borderRadius: radii.lg, overflow: 'hidden'}}>
+          <RemoteImage uri={song.coverImageUrl} width={cardWidth} height={coverH} borderRadius={0} />
+          <View style={styles.heartBadge}>
+            <Icon icon={Heart} size={16} color="#EF4444" />
+          </View>
+        </View>
+        <View style={{padding: spacing.sm}}>
+          <Text numberOfLines={1} style={{fontWeight: '700', fontSize: 14}}>
+            {song.title}
+          </Text>
+          <Text variant="caption" numberOfLines={1} muted>
+            {song.singerName}
+          </Text>
+        </View>
+      </AnimatedPressable>
+    );
+  }
 
   if (variant === 'row') {
     return (
@@ -128,6 +159,15 @@ function formatPlays(count: number): string {
 const styles = StyleSheet.create({
   tile: {
     marginRight: 12,
+  },
+  favoriteWrap: {
+    marginRight: 14,
+    overflow: 'hidden',
+  },
+  heartBadge: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
   },
   coverWrap: {
     position: 'relative',

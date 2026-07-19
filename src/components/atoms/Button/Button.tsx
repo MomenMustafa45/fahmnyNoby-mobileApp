@@ -41,7 +41,7 @@ export function Button({
         styles.base,
         {
           minHeight: touchTarget,
-          borderRadius: radii.md,
+          borderRadius: variant === 'primary' ? radii.full : radii.md,
           paddingHorizontal: spacing.lg,
           backgroundColor: variantStyle.bg,
           borderColor: variantStyle.border,

@@ -1,7 +1,7 @@
-import {createBottomTabNavigator, BottomTabBar} from '@react-navigation/bottom-tabs';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import type {BottomTabBarProps} from '@react-navigation/bottom-tabs';
 import {useTranslation} from 'react-i18next';
-import {View, StyleSheet, Platform} from 'react-native';
+import {View, StyleSheet} from 'react-native';
 import {
   Home,
   Library,
@@ -14,9 +14,9 @@ import {SearchScreen} from '../screens/discovery/SearchScreen';
 import {SingersScreen} from '../screens/discovery/SingersScreen';
 import {ProfileScreen} from '../screens/profile/ProfileScreen';
 import {MiniPlayer} from '../components/organisms/MiniPlayer/MiniPlayer';
+import {AppTabBar} from '../components/organisms/AppTabBar/AppTabBar';
 import {AppTabHeader} from '../components/organisms/AppTabHeader/AppTabHeader';
 import {LibraryStackNavigator} from './LibraryStackNavigator';
-import {useAppTheme} from '../hooks/useAppTheme';
 import {Icon} from '../components/atoms/Icon/Icon';
 import type {MainTabParamList} from './types';
 
@@ -26,14 +26,13 @@ function TabBarWithMiniPlayer(props: BottomTabBarProps) {
   return (
     <View>
       <MiniPlayer />
-      <BottomTabBar {...props} />
+      <AppTabBar {...props} />
     </View>
   );
 }
 
 export function MainTabNavigator() {
   const {t} = useTranslation();
-  const {colors} = useAppTheme();
 
   return (
     <View style={styles.wrap}>
@@ -43,16 +42,7 @@ export function MainTabNavigator() {
           headerShown: true,
           header: props => <AppTabHeader {...props} />,
           headerShadowVisible: false,
-          tabBarActiveTintColor: colors.primary,
-          tabBarInactiveTintColor: colors.textSecondary,
-          tabBarStyle: {
-            backgroundColor: colors.tabBar,
-            borderTopColor: colors.border,
-            height: Platform.OS === 'ios' ? 88 : 64,
-            paddingBottom: Platform.OS === 'ios' ? 28 : 8,
-            paddingTop: 8,
-          },
-          tabBarLabelStyle: {fontSize: 11, fontWeight: '600'},
+          tabBarShowLabel: false,
         }}>
         <Tab.Screen
           name="Home"
@@ -100,7 +90,8 @@ export function MainTabNavigator() {
           name="Profile"
           component={ProfileScreen}
           options={{
-            title: t('tabs.profile'),
+            title: t('profile.settingsTitle'),
+            headerShown: false,
             tabBarIcon: ({color, size}) => (
               <Icon icon={User} size={size} color={color} />
             ),

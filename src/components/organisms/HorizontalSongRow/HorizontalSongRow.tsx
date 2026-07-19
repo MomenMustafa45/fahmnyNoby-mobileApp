@@ -10,6 +10,7 @@ type Props = {
   onSongPress: (song: SongSummaryDto) => void;
   onSeeAll?: () => void;
   seeAllLabel?: string;
+  songVariant?: 'tile' | 'favorite';
 };
 
 export function HorizontalSongRow({
@@ -18,6 +19,7 @@ export function HorizontalSongRow({
   onSongPress,
   onSeeAll,
   seeAllLabel,
+  songVariant = 'tile',
 }: Props) {
   const {spacing} = useAppTheme();
 
@@ -42,6 +44,7 @@ export function HorizontalSongRow({
           <SongTile
             key={song.id}
             song={song}
+            variant={songVariant}
             onPress={() => onSongPress(song)}
           />
         ))}
