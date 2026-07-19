@@ -1,5 +1,6 @@
-# OSX
-#
+# Design exports (PNG dumps); tokens and bundled assets are committed separately
+figma/export-reference/
+
 .DS_Store
 
 # Xcode

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Derived from src/constants/theme.ts — import into Figma via figma-generate-library / use_figma variable APIs.",
+  "color": {
+    "palette": {
+      "primary": { "$type": "color", "$value": "#1B6B5A" },
+      "primary-dark": { "$type": "color", "$value": "#0F4A3D" },
+      "primary-light": { "$type": "color", "$value": "#2D8F7A" },
+      "accent": { "$type": "color", "$value": "#E8A838" },
+      "accent-muted": { "$type": "color", "$value": "#F5D08A" },
+      "white": { "$type": "color", "$value": "#FFFFFF" },
+      "black": { "$type": "color", "$value": "#0D0D0D" },
+      "error": { "$type": "color", "$value": "#C0392B" },
+      "success": { "$type": "color", "$value": "#27AE60" },
+      "warning": { "$type": "color", "$value": "#F39C12" },
+      "line-active": { "$type": "color", "$value": "#D4EDE6" },
+      "line-active-border": { "$type": "color", "$value": "#1B6B5A" }
+    },
+    "semantic": {
+      "light": {
+        "primary": { "$type": "color", "$value": "{color.palette.primary}" },
+        "primary-dark": { "$type": "color", "$value": "{color.palette.primary-dark}" },
+        "accent": { "$type": "color", "$value": "{color.palette.accent}" },
+        "background": { "$type": "color", "$value": "#F7F5F2" },
+        "background-elevated": { "$type": "color", "$value": "#EFEBE6" },
+        "surface": { "$type": "color", "$value": "{color.palette.white}" },
+        "surface-muted": { "$type": "color", "$value": "#FAFAF8" },
+        "text": { "$type": "color", "$value": "#1A1A1A" },
+        "text-secondary": { "$type": "color", "$value": "#5C5C5C" },
+        "text-inverse": { "$type": "color", "$value": "{color.palette.white}" },
+        "border": { "$type": "color", "$value": "#E0DDD8" },
+        "border-strong": { "$type": "color", "$value": "#C8C4BD" },
+        "tab-bar": { "$type": "color", "$value": "{color.palette.white}" },
+        "skeleton": { "$type": "color", "$value": "#E8E5E0" },
+        "skeleton-highlight": { "$type": "color", "$value": "#F2F0EC" }
+      },
+      "dark": {
+        "primary": { "$type": "color", "$value": "#3DB896" },
+        "primary-dark": { "$type": "color", "$value": "{color.palette.primary}" },
+        "accent": { "$type": "color", "$value": "{color.palette.accent}" },
+        "background": { "$type": "color", "$value": "#0F1210" },
+        "background-elevated": { "$type": "color", "$value": "#171B18" },
+        "surface": { "$type": "color", "$value": "#1C211E" },
+        "surface-muted": { "$type": "color", "$value": "#242A26" },
+        "text": { "$type": "color", "$value": "#F4F2EF" },
+        "text-secondary": { "$type": "color", "$value": "#A8A29E" },
+        "text-inverse": { "$type": "color", "$value": "{color.palette.black}" },
+        "border": { "$type": "color", "$value": "#2E3531" },
+        "border-strong": { "$type": "color", "$value": "#3D4540" },
+        "tab-bar": { "$type": "color", "$value": "#141816" },
+        "skeleton": { "$type": "color", "$value": "#2A302C" },
+        "skeleton-highlight": { "$type": "color", "$value": "#353C38" }
+      }
+    }
+  },
+  "spacing": {
+    "xxs": { "$type": "dimension", "$value": "2px" },
+    "xs": { "$type": "dimension", "$value": "4px" },
+    "sm": { "$type": "dimension", "$value": "8px" },
+    "md": { "$type": "dimension", "$value": "16px" },
+    "lg": { "$type": "dimension", "$value": "24px" },
+    "xl": { "$type": "dimension", "$value": "32px" },
+    "xxl": { "$type": "dimension", "$value": "48px" },
+    "xxxl": { "$type": "dimension", "$value": "64px" }
+  },
+  "radius": {
+    "xs": { "$type": "dimension", "$value": "6px" },
+    "sm": { "$type": "dimension", "$value": "8px" },
+    "md": { "$type": "dimension", "$value": "12px" },
+    "lg": { "$type": "dimension", "$value": "16px" },
+    "xl": { "$type": "dimension", "$value": "24px" },
+    "full": { "$type": "dimension", "$value": "9999px" }
+  },
+  "typography": {
+    "font-size-xs": { "$type": "dimension", "$value": "12px" },
+    "font-size-sm": { "$type": "dimension", "$value": "14px" },
+    "font-size-md": { "$type": "dimension", "$value": "16px" },
+    "font-size-lg": { "$type": "dimension", "$value": "20px" },
+    "font-size-xl": { "$type": "dimension", "$value": "28px" },
+    "font-size-display": { "$type": "dimension", "$value": "34px" },
+    "font-size-line": { "$type": "dimension", "$value": "22px" },
+    "font-weight-regular": { "$type": "fontWeight", "$value": "400" },
+    "font-weight-medium": { "$type": "fontWeight", "$value": "500" },
+    "font-weight-semibold": { "$type": "fontWeight", "$value": "600" },
+    "font-weight-bold": { "$type": "fontWeight", "$value": "700" },
+    "line-height-tight": { "$type": "number", "$value": 1.25 },
+    "line-height-normal": { "$type": "number", "$value": 1.5 },
+    "line-height-loose": { "$type": "number", "$value": 1.75 },
+    "line-height-arabic": { "$type": "number", "$value": 1.85 }
+  },
+  "layout": {
+    "touch-target": { "$type": "dimension", "$value": "44px" },
+    "song-tile-width": { "$type": "dimension", "$value": "148px" },
+    "song-tile-cover-size": { "$type": "dimension", "$value": "148px" },
+    "hero-height": { "$type": "dimension", "$value": "220px" },
+    "mini-player-height": { "$type": "dimension", "$value": "64px" }
+  }
+}
