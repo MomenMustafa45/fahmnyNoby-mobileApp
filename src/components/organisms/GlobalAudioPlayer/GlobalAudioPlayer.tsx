@@ -12,25 +12,42 @@ export function GlobalAudioPlayer() {
   const setDuration = usePlayerStore(s => s.setDuration);
   const clearPendingSeek = usePlayerStore(s => s.clearPendingSeek);
   const videoRef = useRef<VideoRef>(null);
+  const loadedUrlRef = useRef<string | null>(null);
 
-  const paused = status !== 'playing';
+  const paused = status !== 'playing' && status !== 'buffering';
 
   useEffect(() => {
-    if (pendingSeek == null) {
+    if (pendingSeek == null || !videoRef.current) {
       return;
     }
-    videoRef.current?.seek(pendingSeek);
+    if (loadedUrlRef.current !== audioUrl) {
+      return;
+    }
+    videoRef.current.seek(pendingSeek);
     clearPendingSeek();
-  }, [pendingSeek, clearPendingSeek]);
+  }, [pendingSeek, audioUrl, clearPendingSeek]);
 
   if (!audioUrl) {
+    loadedUrlRef.current = null;
     return null;
   }
 
+  const applyPendingSeekAfterLoad = () => {
+    const seek = usePlayerStore.getState().pendingSeek;
+    if (seek != null && videoRef.current) {
+      videoRef.current.seek(seek);
+      clearPendingSeek();
+    }
+  };
+
   const onLoad = (data: OnLoadData) => {
+    loadedUrlRef.current = audioUrl;
     setDuration(data.duration);
+    applyPendingSeekAfterLoad();
     const current = usePlayerStore.getState().status;
-    setStatus(current === 'paused' ? 'paused' : 'playing');
+    if (current === 'loading' || current === 'idle') {
+      setStatus('playing');
+    }
   };
 
   const onProgress = (data: OnProgressData) => {
@@ -47,8 +64,11 @@ export function GlobalAudioPlayer() {
       playInBackground
       playWhenInactive
       ignoreSilentSwitch="ignore"
-      progressUpdateInterval={500}
-      onLoadStart={() => setStatus('loading')}
+      progressUpdateInterval={250}
+      onLoadStart={() => {
+        loadedUrlRef.current = null;
+        setStatus('loading');
+      }}
       onLoad={onLoad}
       onProgress={onProgress}
       onBuffer={({isBuffering}) => {
@@ -58,8 +78,14 @@ export function GlobalAudioPlayer() {
           setStatus('playing');
         }
       }}
-      onEnd={() => setStatus('paused')}
-      onError={() => setStatus('idle')}
+      onEnd={() => {
+        setStatus('paused');
+        setPosition(usePlayerStore.getState().duration);
+      }}
+      onError={() => {
+        loadedUrlRef.current = null;
+        setStatus('idle');
+      }}
     />
   );
 }

@@ -14,6 +14,7 @@ type Props = {
   onSeek: (seconds: number) => void;
   onScrubStart?: () => void;
   onScrubEnd?: () => void;
+  variant?: 'default' | 'onDark';
 };
 
 function clamp(value: number, min: number, max: number): number {
@@ -33,8 +34,14 @@ export function PlaybackSeekBar({
   onSeek,
   onScrubStart,
   onScrubEnd,
+  variant = 'default',
 }: Props) {
   const {colors, radii, spacing} = useAppTheme();
+  const trackBg = variant === 'onDark' ? 'rgba(255,255,255,0.35)' : colors.border;
+  const fillColor = variant === 'onDark' ? colors.surface : colors.primary;
+  const thumbColor = variant === 'onDark' ? colors.surface : colors.primary;
+  const thumbBorder = variant === 'onDark' ? colors.primary : colors.surface;
+  const labelColor = variant === 'onDark' ? colors.textInverse : colors.text;
   const trackWidthRef = useRef(0);
   const durationRef = useRef(duration);
   durationRef.current = duration > 0 ? duration : 1;
@@ -98,7 +105,7 @@ export function PlaybackSeekBar({
         <View
           style={[
             styles.trackBg,
-            {backgroundColor: colors.border, borderRadius: radii.full},
+            {backgroundColor: trackBg, borderRadius: radii.full},
           ]}
         />
         <View
@@ -106,7 +113,7 @@ export function PlaybackSeekBar({
             styles.fill,
             {
               width: `${progressRatio * 100}%`,
-              backgroundColor: colors.primary,
+              backgroundColor: fillColor,
               borderRadius: radii.full,
             },
           ]}
@@ -116,16 +123,20 @@ export function PlaybackSeekBar({
             styles.thumb,
             {
               left: `${progressRatio * 100}%`,
-              backgroundColor: colors.primary,
-              borderColor: colors.surface,
+              backgroundColor: thumbColor,
+              borderColor: thumbBorder,
             },
           ]}
           pointerEvents="none"
         />
       </View>
       <View style={styles.labels}>
-        <Text variant="caption">{formatTime(displayedPosition)}</Text>
-        <Text variant="caption">−{formatTime(remaining)}</Text>
+        <Text variant="caption" style={{color: labelColor}}>
+          {formatTime(displayedPosition)}
+        </Text>
+        <Text variant="caption" style={{color: labelColor}}>
+          −{formatTime(remaining)}
+        </Text>
       </View>
     </View>
   );

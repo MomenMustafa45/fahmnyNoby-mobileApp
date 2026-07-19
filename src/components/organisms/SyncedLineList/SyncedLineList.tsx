@@ -1,11 +1,6 @@
 import React, {memo, useCallback, useEffect, useRef} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {FlashList, type FlashListRef} from '@shopify/flash-list';
-import Animated, {
-  FadeIn,
-  useAnimatedStyle,
-  withTiming,
-} from 'react-native-reanimated';
 import type {SongLineDto} from '../../../api/types';
 import {flashListLineProps} from '../../../constants/listPerformance';
 import {useAppTheme} from '../../../hooks/useAppTheme';
@@ -25,41 +20,30 @@ const LineRow = memo(function LineRow({
   onPress,
 }: LineRowProps) {
   const {colors, radii, spacing} = useAppTheme();
-  const animatedStyle = useAnimatedStyle(
-    () => ({
-      transform: [{scale: withTiming(isActive ? 1.02 : 1, {duration: 180})}],
-      opacity: withTiming(isActive ? 1 : 0.72, {duration: 180}),
-    }),
-    [isActive],
-  );
 
   return (
-    <Animated.View entering={FadeIn.duration(120)}>
-      <Animated.View style={animatedStyle}>
-        <Pressable
-          onPress={() => onPress(line)}
-          style={[
-            styles.lineRow,
-            {
-              paddingVertical: spacing.sm,
-              paddingHorizontal: spacing.md,
-              borderRadius: radii.md,
-              marginBottom: spacing.xs,
-            },
-            isActive && {
-              backgroundColor: colors.lineActive,
-              borderWidth: 1,
-              borderColor: colors.lineActiveBorder,
-            },
-          ]}>
-          <Text
-            variant="arabic"
-            style={[styles.lineText, isActive && styles.lineTextActive]}>
-            {text}
-          </Text>
-        </Pressable>
-      </Animated.View>
-    </Animated.View>
+    <Pressable
+      onPress={() => onPress(line)}
+      style={[
+        styles.lineRow,
+        {
+          paddingVertical: spacing.sm,
+          paddingHorizontal: spacing.md,
+          borderRadius: radii.md,
+          marginBottom: spacing.xs,
+        },
+        isActive && {
+          backgroundColor: colors.lineActive,
+          borderWidth: 1,
+          borderColor: colors.lineActiveBorder,
+        },
+      ]}>
+      <Text
+        variant="arabic"
+        style={[styles.lineText, isActive && styles.lineTextActive]}>
+        {text}
+      </Text>
+    </Pressable>
   );
 });
 

@@ -1,7 +1,7 @@
 import {NavigationContainer, type LinkingOptions, DarkTheme, DefaultTheme} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {useEffect} from 'react';
-import {ActivityIndicator, Linking, StyleSheet, View} from 'react-native';
+import {Linking, StyleSheet, View} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {SongPlayerScreen} from '../screens/player/SongPlayerScreen';
 import {SingerProfileScreen} from '../screens/discovery/SingerProfileScreen';
@@ -72,13 +72,7 @@ async function handleOAuthCallback(url: string) {
 export function RootNavigator() {
   const {t} = useTranslation();
   const {colors, isDark} = useAppTheme();
-  const hydrate = useAuthStore(s => s.hydrate);
-  const isHydrated = useAuthStore(s => s.isHydrated);
   const isBanned = useAuthStore(s => s.isBanned);
-
-  useEffect(() => {
-    void hydrate();
-  }, [hydrate]);
 
   useEffect(() => {
     const onUrl = ({url}: {url: string}) => {
@@ -117,14 +111,6 @@ export function RootNavigator() {
         },
       };
 
-  if (!isHydrated) {
-    return (
-      <View style={[styles.loading, {backgroundColor: colors.background}]}>
-        <ActivityIndicator size="large" color={colors.primary} />
-      </View>
-    );
-  }
-
   return (
     <NavigationContainer linking={linking} theme={navTheme}>
       <Stack.Navigator screenOptions={appStackScreenOptions('default')}>
@@ -136,7 +122,10 @@ export function RootNavigator() {
         <Stack.Screen
           name="SongPlayer"
           component={SongPlayerScreen}
-          options={{title: t('player.nowPlaying')}}
+          options={{
+            headerShown: false,
+            title: t('player.nowPlaying'),
+          }}
         />
         <Stack.Screen
           name="SingerProfile"
