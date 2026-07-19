@@ -4,11 +4,11 @@ import messaging from '@react-native-firebase/messaging';
 import {usersApi} from '../services/usersApi';
 import {useAuthStore} from '../store/authStore';
 
-export function usePushTokenRegistration() {
+export function usePushTokenRegistration(enabled: boolean) {
   const isAuthenticated = useAuthStore(s => s.isAuthenticated);
 
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!enabled || !isAuthenticated) {
       return;
     }
 
@@ -24,5 +24,5 @@ export function usePushTokenRegistration() {
         // Firebase may be unconfigured in local dev
       }
     })();
-  }, [isAuthenticated]);
+  }, [enabled, isAuthenticated]);
 }
