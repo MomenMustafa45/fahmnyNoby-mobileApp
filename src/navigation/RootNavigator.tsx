@@ -144,6 +144,7 @@ export function RootNavigator() {
             ...appStackScreenOptions('modal'),
             title: t('auth.login'),
             presentation: 'modal',
+            headerShown: false,
           }}
         />
         <Stack.Screen

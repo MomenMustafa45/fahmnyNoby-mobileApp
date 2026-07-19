@@ -16,7 +16,7 @@ export type AuthScreenProps<T extends keyof AuthStackParamList> =
 export function AuthStackNavigator() {
   const {t} = useTranslation();
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{headerShown: false}}>
       <Stack.Screen name="Login" component={LoginScreen} options={{title: t('auth.login')}} />
       <Stack.Screen name="Register" component={RegisterScreen} options={{title: t('auth.register')}} />
       <Stack.Screen
